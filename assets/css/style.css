@@ -1,0 +1,262 @@
+/* ==========================================================
+   GLOBAL STYLE — Berlaku untuk semua (user & admin)
+========================================================== */
+html,
+body {
+  height: 100%;
+  background-color: #f8f9fa;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+/* Tombol umum */
+.btn {
+  border-radius: 6px !important;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border: none;
+}
+.btn-primary:hover {
+  background-color: #0b5ed7;
+}
+
+.btn-warning {
+  color: #000;
+  background-color: #ffc107;
+  border: none;
+}
+.btn-danger {
+  background-color: #dc3545;
+  border: none;
+}
+
+/* ==========================================================
+   NAVBAR — Digunakan di user & admin
+========================================================== */
+.navbar {
+  background-color: #11111f !important;
+  color: white;
+}
+.navbar-brand {
+  font-weight: bold;
+  color: #ffffff !important;
+}
+.navbar .user-info {
+  font-weight: 500;
+  color: #f8f9fa;
+}
+
+/* ==========================================================
+   FORM LOGIN & REGISTER
+========================================================== */
+.form-signin {
+  max-width: 330px;
+  padding: 1rem;
+  margin: auto;
+}
+.form-signin .form-floating:focus-within {
+  z-index: 2;
+}
+.form-signin input[type="email"] {
+  margin-bottom: -1px;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.form-signin input[type="password"] {
+  margin-bottom: 10px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* ==========================================================
+   TAMPILAN USER — Film Card, Gallery, dsb.
+========================================================== */
+main {
+  background-color: #fff;
+  min-height: 100vh;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.album {
+  background-color: #f8f9fa;
+}
+
+.card {
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-img-top {
+  border-bottom: 1px solid #ddd;
+}
+.card-title {
+  font-weight: 600;
+}
+.card-text {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+footer {
+  background-color: #f8f9fa;
+  color: #777;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* =========================
+   FIXED SIDEBAR LAYOUT (ADMIN)
+========================= */
+.sidebar {
+  position: fixed;
+  top: 56px; /* sejajarkan dengan tinggi navbar Bootstrap */
+  left: 0;
+  width: 250px;
+  height: calc(100vh - 56px);
+  background-color: #1e1e2f;
+  color: white;
+  overflow-y: auto;
+  padding-top: 1rem;
+  z-index: 1030; /* agar tidak tertutup */
+}
+
+.main-content {
+  margin-left: 250px; /* beri ruang sesuai lebar sidebar */
+  padding: 2rem;
+  background: #fff;
+  min-height: calc(100vh - 56px);
+}
+
+/* Responsif (untuk HP) */
+@media (max-width: 991.98px) {
+  .sidebar {
+    left: -250px;
+    transition: all 0.3s ease;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+/* ==========================================================
+   ADMIN — TABEL DATA
+========================================================== */
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table thead {
+  background-color: #1e1e2f;
+  color: white;
+}
+.table tbody tr:hover {
+  background-color: #f2f4f8;
+  transition: 0.2s;
+}
+.table img {
+  border-radius: 4px;
+}
+
+.table-responsive {
+  border-radius: 10px;
+}
+
+.alert-info {
+  background-color: #e7f1ff;
+  border: 1px solid #b6d4fe;
+  color: #084298;
+  border-radius: 8px;
+}
+
+/* ==========================================================
+   ADMIN — RESPONSIVE SIDEBAR
+========================================================== */
+@media (max-width: 992px) {
+  .sidebar {
+    left: -250px;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .toggle-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 10px;
+    z-index: 200;
+  }
+}
+
+/* Scrollbar kecil di sidebar */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+/* ==========================================================
+   JUDUL & HEADING
+========================================================== */
+h1.h2,
+h3,
+h5 {
+  font-weight: 600;
+  color: #1e1e2f;
+}
+
+/* ==========================================================
+   ANIMASI & UTILITAS TAMBAHAN
+========================================================== */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
